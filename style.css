@@ -1,0 +1,406 @@
+/* Design tokens: colors, radius and font used across the page */
+:root {
+  --bg: #eef3f9;
+  --surface: #ffffff;
+  --text: #1c2733;
+  --muted: #5c6b7a;
+  --primary: #1e6fd9;
+  --primary-dark: #1757ae;
+  --border: #d5dfeb;
+  --error-bg: #fdecec;
+  --error-text: #a12626;
+  --info-bg: #e7f1fd;
+  --info-text: #17508f;
+  --warn-bg: #fff4d9;
+  --warn-text: #7a5600;
+  --radius: 14px;
+}
+
+/* Make width calculations predictable for every element */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Elements with the hidden attribute must always stay hidden */
+[hidden] {
+  display: none !important;
+}
+
+/* Page base: font, background and text color */
+body {
+  margin: 0;
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* Centered content column that never exceeds the screen width */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* Main page heading */
+.page-title {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 1.8rem;
+}
+
+/* Text used only by screen readers (label of the input) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Numbers and units stay left-to-right so minus signs and units are placed correctly */
+.num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Search form: input and button side by side */
+.search-form {
+  display: flex;
+  gap: 8px;
+}
+
+/* Text box of the search form */
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Visible focus ring for the text box */
+.search-input:focus {
+  outline: 2px solid var(--primary);
+  border-color: var(--primary);
+}
+
+/* Main action button (search) */
+.primary-button {
+  padding: 12px 22px;
+  font: inherit;
+  font-weight: 500;
+  color: #ffffff;
+  background: var(--primary);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* Hover state of the main button */
+.primary-button:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+/* Disabled state of the main button while waiting for a response */
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Secondary button (unit toggle) */
+.secondary-button {
+  padding: 8px 16px;
+  font: inherit;
+  color: var(--primary);
+  background: var(--surface);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* Hover state of the secondary button */
+.secondary-button:hover {
+  background: var(--info-bg);
+}
+
+/* Recent cities row under the form */
+.history {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Label before the recent city buttons */
+.history-title {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Wrapper that holds the recent city buttons */
+.history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Small round button for a recent city and for a choice in the list */
+.city-button {
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Hover state of city buttons */
+.city-button:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Disabled city buttons while a request is running */
+.city-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Message box shared by all message types */
+.message {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+}
+
+/* Error message colors */
+.message-error {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+/* Informational message colors */
+.message-info {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+/* Title of each section */
+.section-title {
+  margin: 24px 0 12px;
+  font-size: 1.15rem;
+}
+
+/* List of cities returned by the search */
+.choices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each choice fills the width so it is easy to tap */
+.choices-list .city-button {
+  width: 100%;
+  padding: 12px 16px;
+  text-align: right;
+  border-radius: var(--radius);
+}
+
+/* Row that holds the unit toggle */
+.toolbar {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 20px;
+}
+
+/* Note that tells the data came from the cache or is old */
+.data-note {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--info-bg);
+  color: var(--info-text);
+  font-size: 0.95rem;
+}
+
+/* Warning color of the note when the data is old */
+.data-note.is-stale {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+/* Small badge with the text "old data" */
+.stale-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 10px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #c98a00;
+  border-radius: 999px;
+}
+
+/* Big current weather card, day look is the default */
+.current-card {
+  margin-top: 16px;
+  padding: 24px;
+  color: #10304f;
+  text-align: center;
+  background: linear-gradient(160deg, #8fd0ff 0%, #d8f0ff 100%);
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(30, 60, 100, 0.15);
+}
+
+/* Night look of the card, added by one class when is_day is 0 */
+.current-card.night {
+  color: #eaf0ff;
+  background: linear-gradient(160deg, #0f1b3d 0%, #2c3e7a 100%);
+}
+
+/* City and country line of the card */
+.current-place {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+/* Row with the big icon and the temperature */
+.current-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 8px 0;
+}
+
+/* Big weather symbol */
+.current-icon {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+/* Big current temperature */
+.current-temp {
+  font-size: 3.2rem;
+  font-weight: 700;
+}
+
+/* Persian description of the weather */
+.current-description {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+}
+
+/* Grid of the extra details (feels like, humidity, wind) */
+.current-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0;
+}
+
+/* One detail box with a soft background */
+.detail {
+  padding: 10px 6px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+}
+
+/* Detail name */
+.detail dt {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* Detail value */
+.detail dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Seven forecast cards in one row on wide screens */
+.forecast-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* One forecast day card */
+.forecast-card {
+  padding: 12px 6px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+/* Weekday name in the forecast card */
+.forecast-day {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* Weather symbol in the forecast card */
+.forecast-icon {
+  font-size: 2rem;
+  line-height: 1.4;
+}
+
+/* Short description under the symbol */
+.forecast-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Highest temperature line */
+.forecast-max {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Lowest temperature line */
+.forecast-min {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Rain probability line */
+.forecast-rain {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--primary);
+}
+
+/* Narrow screens: forecast cards stack and the page has no horizontal scroll */
+@media (max-width: 599px) {
+  .forecast-list {
+    grid-template-columns: 1fr;
+  }
+
+  .current-details {
+    grid-template-columns: 1fr;
+  }
+
+  .current-temp {
+    font-size: 2.6rem;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+  }
+}

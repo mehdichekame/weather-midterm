@@ -1,0 +1,2 @@
+Site address: https://<username>.github.io/<repo>
+Repository address: https://github.com/<username>/<repo>

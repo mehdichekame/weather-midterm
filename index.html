@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>هوای شهر من</title>
+  <!-- Persian font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1 class="page-title">هوای شهر من</h1>
+
+    <!-- Search form: city name input and submit button -->
+    <form id="search-form" class="search-form" novalidate>
+      <label for="city-input" class="visually-hidden">نام شهر</label>
+      <input id="city-input" class="search-input" type="text" placeholder="نام شهر را وارد کنید، مثلاً تبریز" autocomplete="off">
+      <button id="search-button" class="primary-button" type="submit">جستجو</button>
+    </form>
+
+    <!-- Last five cities the user has seen -->
+    <section id="history" class="history" hidden>
+      <span class="history-title">آخرین شهرهای دیده‌شده:</span>
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <!-- Area dedicated to messages (errors, hints, empty results) -->
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <!-- List of cities to choose from when the search has several results -->
+    <section id="choices" class="choices" hidden>
+      <h2 class="section-title">چند شهر پیدا شد؛ یکی را انتخاب کنید:</h2>
+      <ul id="choices-list" class="choices-list"></ul>
+    </section>
+
+    <!-- Weather results: current card and seven-day forecast -->
+    <section id="weather" class="weather" hidden>
+      <div class="toolbar">
+        <button id="unit-toggle" class="secondary-button" type="button" aria-pressed="false">نمایش به فارنهایت (°F)</button>
+      </div>
+
+      <!-- Note about cached or old data -->
+      <p id="data-note" class="data-note" hidden></p>
+
+      <article id="current-card" class="current-card">
+        <h2 id="current-place" class="current-place"></h2>
+        <div class="current-main">
+          <span id="current-icon" class="current-icon" aria-hidden="true"></span>
+          <span id="current-temp" class="current-temp num"></span>
+        </div>
+        <p id="current-description" class="current-description"></p>
+        <dl class="current-details">
+          <div class="detail">
+            <dt>دمای احساسی</dt>
+            <dd id="current-apparent" class="num"></dd>
+          </div>
+          <div class="detail">
+            <dt>رطوبت</dt>
+            <dd id="current-humidity" class="num"></dd>
+          </div>
+          <div class="detail">
+            <dt>سرعت باد</dt>
+            <dd id="current-wind"></dd>
+          </div>
+        </dl>
+      </article>
+
+      <h2 class="section-title">پیش‌بینی هفت روز آینده</h2>
+      <div id="forecast-list" class="forecast-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
